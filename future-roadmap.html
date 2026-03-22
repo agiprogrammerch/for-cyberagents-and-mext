@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGI HACKER — 2-YEAR ROADMAP</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b10;
+    --panel: #0d1117;
+    --border: #1a2332;
+    --accent-purple: #8b5cf6;
+    --accent-cyan: #06b6d4;
+    --accent-red: #ef4444;
+    --accent-green: #22c55e;
+    --accent-yellow: #f59e0b;
+    --accent-pink: #ec4899;
+    --text: #c9d1d9;
+    --text-dim: #6b7280;
+    --glow-purple: 0 0 20px rgba(139,92,246,0.4);
+    --glow-cyan: 0 0 20px rgba(6,182,212,0.4);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* SCANLINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* GRID BG */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(139,92,246,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139,92,246,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan);
+    padding: 4px 14px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    animation: pulse-border 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 6px rgba(6,182,212,0.3); }
+    50% { box-shadow: 0 0 18px rgba(6,182,212,0.7); }
+  }
+
+  .header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(28px, 6vw, 56px);
+    letter-spacing: 2px;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #8b5cf6, #06b6d4, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(139,92,246,0.5));
+  }
+
+  .header-sub {
+    margin-top: 14px;
+    color: var(--text-dim);
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  .header-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 8px 18px;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .stat-chip span {
+    color: var(--accent-yellow);
+    font-weight: bold;
+  }
+
+  /* PROGRESS OVERVIEW */
+  .progress-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 50px;
+  }
+
+  @media(max-width: 600px) { .progress-overview { grid-template-columns: 1fr; } }
+
+  .track-summary {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .track-summary:hover {
+    border-color: var(--track-color);
+    box-shadow: 0 0 20px rgba(var(--track-rgb), 0.2);
+    transform: translateY(-2px);
+  }
+
+  .track-summary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--track-color);
+  }
+
+  .track-summary .track-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--track-color);
+    margin-bottom: 8px;
+  }
+
+  .track-summary .track-progress-bar {
+    height: 4px;
+    background: var(--border);
+    margin: 10px 0;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .track-summary .track-progress-fill {
+    height: 100%;
+    background: var(--track-color);
+    width: 0%;
+    transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 8px var(--track-color);
+  }
+
+  .track-summary .track-count {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .track-summary .track-count span { color: var(--text); }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 30px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .tab {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 10px 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .tab:hover { color: var(--text); border-color: #374151; }
+
+  .tab.active {
+    background: rgba(139,92,246,0.1);
+    border-color: var(--accent-purple);
+    color: var(--accent-purple);
+    box-shadow: var(--glow-purple);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* PHASE BLOCKS */
+  .phase {
+    margin-bottom: 32px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    animation: fadeInUp 0.4s ease both;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .phase-header:hover { background: rgba(255,255,255,0.04); }
+
+  .phase-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    color: var(--phase-color, var(--accent-purple));
+    border: 1px solid var(--phase-color, var(--accent-purple));
+    padding: 3px 10px;
+    letter-spacing: 2px;
+    min-width: 90px;
+    text-align: center;
+  }
+
+  .phase-title {
+    flex: 1;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+
+  .phase-meta {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-align: right;
+  }
+
+  .phase-meta .phase-date { color: var(--phase-color, var(--accent-purple)); display: block; }
+
+  .phase-collapse-icon {
+    color: var(--text-dim);
+    font-size: 14px;
+    transition: transform 0.3s;
+  }
+
+  .phase.collapsed .phase-collapse-icon { transform: rotate(-90deg); }
+  .phase.collapsed .phase-body { display: none; }
+
+  .phase-body { padding: 0 22px 16px; }
+
+  /* ITEMS */
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: rgba(255,255,255,0.02); margin: 0 -22px; padding: 10px 22px; }
+
+  .item-check {
+    width: 18px; height: 18px;
+    border: 1px solid var(--text-dim);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-size: 11px;
+  }
+
+  .item.done .item-check {
+    border-color: var(--accent-green);
+    background: rgba(34,197,94,0.15);
+    color: var(--accent-green);
+    box-shadow: 0 0 8px rgba(34,197,94,0.3);
+  }
+
+  .item-content { flex: 1; }
+
+  .item-label {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.4;
+    transition: all 0.2s;
+  }
+
+  .item.done .item-label {
+    color: var(--text-dim);
+    text-decoration: line-through;
+    text-decoration-color: rgba(107,114,128,0.5);
+  }
+
+  .item-meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 9px;
+    padding: 2px 8px;
+    letter-spacing: 1px;
+    border: 1px solid;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .tag-cyber { color: var(--accent-purple); border-color: rgba(139,92,246,0.4); background: rgba(139,92,246,0.08); }
+  .tag-mext { color: var(--accent-cyan); border-color: rgba(6,182,212,0.4); background: rgba(6,182,212,0.08); }
+  .tag-jp { color: var(--accent-pink); border-color: rgba(236,72,153,0.4); background: rgba(236,72,153,0.08); }
+  .tag-tool { color: var(--accent-yellow); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.08); }
+  .tag-cert { color: var(--accent-green); border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.08); }
+  .tag-daily { color: var(--accent-red); border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.08); }
+
+  /* SECTION DIVIDER */
+  .section-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    padding: 14px 0 6px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+  }
+
+  .section-label:first-child { border-top: none; padding-top: 6px; }
+
+  /* JAPANESE KANA DECORATIONS */
+  .jp-deco {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 10px;
+    color: rgba(236,72,153,0.3);
+    letter-spacing: 2px;
+    margin-left: auto;
+  }
+
+  /* DAILY SCHEDULE */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  @media(max-width: 700px) { .schedule-grid { grid-template-columns: 1fr; } }
+
+  .schedule-block {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .schedule-block::after {
+    content: attr(data-jp);
+    position: absolute;
+    bottom: 8px; right: 12px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 22px;
+    color: rgba(255,255,255,0.04);
+    font-weight: 700;
+  }
+
+  .schedule-time {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--schedule-color, var(--accent-purple));
+    text-shadow: 0 0 15px var(--schedule-color, var(--accent-purple));
+  }
+
+  .schedule-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .schedule-detail {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* RESOURCES */
+  .resources {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .resource-card {
+    border: 1px solid var(--border);
+    padding: 14px;
+    background: rgba(255,255,255,0.02);
+    transition: all 0.2s;
+  }
+
+  .resource-card:hover {
+    border-color: var(--accent-cyan);
+    transform: translateY(-1px);
+  }
+
+  .resource-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--accent-cyan);
+    margin-bottom: 4px;
+  }
+
+  .resource-desc { font-size: 11px; color: var(--text-dim); line-height: 1.4; }
+  .resource-free {
+    display: inline-block;
+    font-size: 9px;
+    color: var(--accent-green);
+    border: 1px solid rgba(34,197,94,0.3);
+    padding: 1px 6px;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+
+  /* MEXT SECTION */
+  .mext-timeline {
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .mext-timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent-cyan), transparent);
+  }
+
+  .mext-item {
+    position: relative;
+    margin-bottom: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+  }
+
+  .mext-item::before {
+    content: '';
+    position: absolute;
+    left: -26px; top: 20px;
+    width: 10px; height: 10px;
+    border: 2px solid var(--accent-cyan);
+    background: var(--bg);
+    transform: rotate(45deg);
+  }
+
+  .mext-item-date {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    color: var(--accent-cyan);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .mext-item-title {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  .mext-item-desc { font-size: 11px; color: var(--text-dim); line-height: 1.6; }
+
+  /* SECTION HEADER */
+  .section-header {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* CLEAR BTN */
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 8px 18px;
+    border: 1px solid;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-purple { color: var(--accent-purple); border-color: var(--accent-purple); }
+  .btn-purple:hover { background: rgba(139,92,246,0.15); box-shadow: var(--glow-purple); }
+
+  .btn-red { color: var(--accent-red); border-color: var(--accent-red); }
+  .btn-red:hover { background: rgba(239,68,68,0.1); }
+
+  /* SCROLL */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent-purple); }
+
+  /* NOTIFICATION */
+  .notif {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--panel);
+    border: 1px solid var(--accent-green);
+    color: var(--accent-green);
+    padding: 12px 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(34,197,94,0.3);
+    z-index: 9998;
+    transform: translateX(200px);
+    opacity: 0;
+    transition: all 0.3s;
+  }
+
+  .notif.show { transform: translateX(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">INITIALIZED: 01.APR.2026</div>
+    <h1>AGI HACKER<br>MASTER ROADMAP</h1>
+    <div class="header-sub">PURPLE TEAM // MEXT SCHOLARSHIP // 日本語</div>
+    <div class="header-stats">
+      <div class="stat-chip">DURATION <span>2 YEARS</span></div>
+      <div class="stat-chip">DAILY <span>3 HRS</span></div>
+      <div class="stat-chip">TARGET <span>APRIL 2028</span></div>
+      <div class="stat-chip">DEVICES <span>DARKPULSE + VOIDMATRIX</span></div>
+    </div>
+  </div>
+
+  <!-- PROGRESS OVERVIEW -->
+  <div class="progress-overview">
+    <div class="track-summary" style="--track-color:#8b5cf6; --track-rgb:139,92,246;">
+      <div class="track-name">// CYBER TRACK</div>
+      <div style="font-size:11px; color:#6b7280; margin-bottom:4px;">Purple Team · Malware</div>
+      <div class="track-progress-bar"><div class="track-progress-fill" id="prog-cyber"></div></div>
+      <div class="track-count"><span id="cnt-cyber">0</span> tasks done</div>
+    </div>
+    <div class="track-summary" style="--track-color:#06b6d4; --track-rgb:6,182,212;">
+      <div class="track-name">// MEXT TRACK</div>
+      <div style="font-size:11px; color:#6b7280; margin-bottom:4px;">Scholarship Prep</div>
+      <div class="track-progress-bar"><div class="track-progress-fill" id="prog-mext"></div></div>
+      <div class="track-count"><span id="cnt-mext">0</span> tasks done</div>
+    </div>
+    <div class="track-summary" style="--track-color:#ec4899; --track-rgb:236,72,153;">
+      <div class="track-name">// 日本語 TRACK</div>
+      <div style="font-size:11px; color:#6b7280; margin-bottom:4px;">N5 → N4 → N3</div>
+      <div class="track-progress-bar"><div class="track-progress-fill" id="prog-jp"></div></div>
+      <div class="track-count"><span id="cnt-jp">0</span> tasks done</div>
+    </div>
+  </div>
+
+  <!-- DAILY SCHEDULE -->
+  <div class="section-header">DAILY SCHEDULE PROTOCOL</div>
+  <div class="schedule-grid">
+    <div class="schedule-block" style="--schedule-color:#ec4899;" data-jp="語">
+      <div class="schedule-time">HOUR 1</div>
+      <div class="schedule-label">日本語 BLOCK</div>
+      <div class="schedule-detail">Anki flashcards (20 min) + Grammar study (25 min) + Listening (15 min)</div>
+    </div>
+    <div class="schedule-block" style="--schedule-color:#8b5cf6;" data-jp="駭">
+      <div class="schedule-time">HOUR 2</div>
+      <div class="schedule-label">CYBER / CODING BLOCK</div>
+      <div class="schedule-detail">Theory study + Hands-on labs (TryHackMe / CTF / malware analysis)</div>
+    </div>
+    <div class="schedule-block" style="--schedule-color:#06b6d4;" data-jp="学">
+      <div class="schedule-time">HOUR 3</div>
+      <div class="schedule-label">MEXT / ACADEMICS</div>
+      <div class="schedule-detail">Class 11/12 subjects + Research statement drafting + Essay writing</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('all')">ALL PHASES</div>
+    <div class="tab" onclick="switchTab('cyber')">CYBER TRACK</div>
+    <div class="tab" onclick="switchTab('japanese')">日本語 TRACK</div>
+    <div class="tab" onclick="switchTab('mext')">MEXT TRACK</div>
+    <div class="tab" onclick="switchTab('resources')">RESOURCES</div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-purple" onclick="expandAll()">EXPAND ALL</button>
+    <button class="btn btn-purple" onclick="collapseAll()">COLLAPSE ALL</button>
+    <button class="btn btn-red" onclick="resetAll()">RESET PROGRESS</button>
+  </div>
+
+  <!-- ALL PHASES PANEL -->
+  <div id="tab-all" class="tab-panel active">
+
+    <!-- ======== YEAR 1 SEMESTER 1 ======== -->
+    <div class="phase" id="phase-1" style="--phase-color:#8b5cf6;">
+      <div class="phase-header" onclick="togglePhase('phase-1')">
+        <div class="phase-num">PHASE 01</div>
+        <div class="phase-title">FOUNDATIONS — BOOT SEQUENCE</div>
+        <div class="phase-meta">
+          <span class="phase-date">APR — JUN 2026</span>
+          <span>3 months</span>
+        </div>
+        <div class="phase-collapse-icon">▼</div>
+      </div>
+      <div class="phase-body">
+
+        <div class="section-label">// CYBER — LINUX & NETWORKING FOUNDATIONS</div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Master Linux CLI: navigation, file permissions, users, processes, cron</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">VoidMatrix Kali</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Networking fundamentals: OSI model, TCP/IP, DNS, HTTP/S, ARP, DHCP, subnetting</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Python reboot: variables, loops, functions, file I/O, modules — write 10 small scripts</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">DarkPulse</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Complete TryHackMe "Pre-Security" learning path (free)</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">THM</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Learn Wireshark: capture, filter, analyze packets — capture your own network traffic</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">VoidMatrix</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Git basics: init, commit, push, pull, branches — create GitHub account, push projects</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">// 日本語 — N5 FOUNDATION</div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Master all 46 Hiragana (あいうえお…) — with stroke order, read fluently</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-daily">DAILY</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Master all 46 Katakana (アイウエオ…) — with stroke order, read fluently</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-daily">DAILY</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">N5 Vocab set 1: 200 words (numbers, greetings, time, family) — Anki deck</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-daily">DAILY</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">N5 Grammar: は/が particles, です/ます forms, basic sentence structure</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Learn 50 basic Kanji: 日月火水木金土, 山川田人口, etc. (N5 Kanji set 1)</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-content">
+            <div class="item-label">Start HelloTalk — send Mimi 1 Japanese message per day using only learned vocab</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-daily">DAILY</span></div>
+          </div>
+          <div class="item-check">✓</div>
+        </div>
+
+        <div class="section-label">// MEXT — GROUNDWORK</div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Research MEXT Embassy Track 2028 requirements for India (docs, deadlines, GPA needed)</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Research 3 target Japanese universities with strong cybersecurity / CS programs</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Start Class 11 strong — aim for 85%+ in Physics, Maths, Chemistry, CS</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ======== PHASE 2 ======== -->
+    <div class="phase collapsed" id="phase-2" style="--phase-color:#06b6d4;">
+      <div class="phase-header" onclick="togglePhase('phase-2')">
+        <div class="phase-num">PHASE 02</div>
+        <div class="phase-title">OFFENSIVE RECON + N5 MASTERY</div>
+        <div class="phase-meta">
+          <span class="phase-date">JUL — SEP 2026</span>
+          <span>3 months</span>
+        </div>
+        <div class="phase-collapse-icon">▼</div>
+      </div>
+      <div class="phase-body">
+        <div class="section-label">// CYBER — PENETRATION TESTING BASICS</div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Complete TryHackMe "Jr Penetration Tester" path — all rooms</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">THM</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Learn Nmap: host discovery, port scanning, service version detection, OS fingerprinting</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">VoidMatrix Kali</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Web hacking intro: OWASP Top 10, Burp Suite basics, SQLi, XSS, IDOR</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">Burp Suite</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Metasploit basics: msfconsole, search, use, set, run — practice on Metasploitable VM</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">VoidMatrix</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Set up VirtualBox / QEMU on VoidMatrix — deploy Metasploitable2 target VM</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">VoidMatrix</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">First CTF: solve 3 beginner challenges on PicoCTF (crypto, forensics, web)</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-cert">CTF</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Python for hacking: write a port scanner, banner grabber, and password wordlist generator</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">// 日本語 — COMPLETE N5</div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Complete N5 vocabulary (~800 words) — all Anki cards green</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-daily">DAILY</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">N5 Grammar: て-form, た-form, negation, adjectives (い/な), ~たい, ~ている</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Complete all 103 N5 Kanji — write each from memory</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Take 2 N5 practice tests — aim for 80%+ score</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-cert">JLPT PREP</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Watch 30 mins of Japanese anime/drama weekly with JP subtitles (shadowing)</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-daily">WEEKLY</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">// MEXT — PREP CONTINUES</div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Start a "Research Interest" journal — write weekly about cybersecurity topics you want to study in Japan</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span><span class="tag tag-daily">WEEKLY</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Identify potential MEXT supervisor professors at target universities — read their papers</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== PHASE 3 ======== -->
+    <div class="phase collapsed" id="phase-3" style="--phase-color:#ec4899;">
+      <div class="phase-header" onclick="togglePhase('phase-3')">
+        <div class="phase-num">PHASE 03</div>
+        <div class="phase-title">MALWARE INTRO + N4 LAUNCH + CLASS 11 FINALS</div>
+        <div class="phase-meta">
+          <span class="phase-date">OCT 2026 — JAN 2027</span>
+          <span>4 months</span>
+        </div>
+        <div class="phase-collapse-icon">▼</div>
+      </div>
+      <div class="phase-body">
+        <div class="section-label">// CYBER — MALWARE ANALYSIS BASICS</div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Study x86 assembly basics: registers, instructions, stack, calling conventions</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">malware</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Static analysis tools: strings, file, objdump, PE headers — analyze 5 malware samples (ANY.RUN)</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">malware</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Dynamic analysis: set up isolated Windows VM + REMnux — run malware, monitor with Procmon</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">VoidMatrix</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Learn Ghidra (free NSA tool): decompile 3 crackmes from crackmes.one</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">Ghidra</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Privilege escalation: Linux PrivEsc room on THM + GTFOBins + SUID abuse</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">THM</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Active Directory basics: users, groups, GPOs, Kerberos — TryHackMe AD rooms</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Solve 10 HackTheBox Starting Point machines (free tier)</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-cert">HTB</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">// 日本語 — N4 LAUNCH</div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">N4 Vocab: start 1500-word Anki deck — add 15 words/day consistently</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-daily">DAILY</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">N4 Grammar: ~んです, ~てあげる/くれる/もらう, ~ようにする, conditional forms (たら/ば/と/なら)</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Learn 181 N4 Kanji — Wanikani or KanjiStudy app</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Start reading: NHK Web Easy (nhk.or.jp/news/easy) — 1 article per week</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-daily">WEEKLY</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">// MEXT + ACADEMICS</div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Class 11 board exams — target 85%+ in all subjects (MEXT requires strong academics)</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Write first draft of MEXT Research Statement (500 words, rough) on cybersecurity + Japan</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Email 1 Japanese professor about research interests (cold outreach practice)</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== PHASE 4 ======== -->
+    <div class="phase collapsed" id="phase-4" style="--phase-color:#f59e0b;">
+      <div class="phase-header" onclick="togglePhase('phase-4')">
+        <div class="phase-num">PHASE 04</div>
+        <div class="phase-title">PURPLE TEAM CORE + N4 MID + CLASS 12</div>
+        <div class="phase-meta">
+          <span class="phase-date">FEB — MAY 2027</span>
+          <span>4 months</span>
+        </div>
+        <div class="phase-collapse-icon">▼</div>
+      </div>
+      <div class="phase-body">
+        <div class="section-label">// CYBER — PURPLE TEAM METHODOLOGY</div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Understand Purple Team concept: Red (offense) + Blue (defense) collaboration model</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Learn MITRE ATT&CK framework: tactics, techniques, procedures (TTPs) — map 10 techniques</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Blue team basics: SIEM concepts, log analysis, Splunk free tier — analyze attack logs</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">Splunk</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Snort/Suricata IDS: write custom detection rules for 5 attack patterns</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Advanced Metasploit: post-exploitation, Meterpreter, persistence, pivoting</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">Metasploit</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Password attacks: hashcat, John the Ripper, rainbow tables, credential stuffing concepts</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">OSCP-prep mindset: manual exploitation, avoiding automated tools — solve 5 HTB Easy machines</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-cert">HTB</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Set up personal blog/portfolio (GitHub Pages) — write 3 writeups of CTF/HTB machines</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">// 日本語 — N4 CORE COMPLETION</div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Complete all N4 vocabulary (1500 words) — maintain Anki streak</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-daily">DAILY</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">N4 Grammar: passive/causative/causative-passive, volitional form, ~ておく, ~てしまう</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">JLPT N4 mock exam — aim for 80%+ score — register for December 2027 JLPT</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-cert">JLPT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-content">
+            <div class="item-label">Hold a 5-minute conversation with Mimi entirely in Japanese (voice message)</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span></div>
+          </div>
+          <div class="item-check">✓</div>
+        </div>
+
+        <div class="section-label">// MEXT — SERIOUS PREP</div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Read 5 actual MEXT scholarship application essays (Reddit, YouTube) — note patterns</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Refine Research Statement draft 2 — specific, academic, connected to Japan's needs</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Connect with 2+ MEXT awardees online (Reddit r/movingtojapan, YouTube community)</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== PHASE 5 ======== -->
+    <div class="phase collapsed" id="phase-5" style="--phase-color:#22c55e;">
+      <div class="phase-header" onclick="togglePhase('phase-5')">
+        <div class="phase-num">PHASE 05</div>
+        <div class="phase-title">ADVANCED CYBER + N3 LAUNCH + BOARD EXAM PREP</div>
+        <div class="phase-meta">
+          <span class="phase-date">JUN — SEP 2027</span>
+          <span>4 months</span>
+        </div>
+        <div class="phase-collapse-icon">▼</div>
+      </div>
+      <div class="phase-body">
+        <div class="section-label">// CYBER — ADVANCED RED & MALWARE</div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Advanced malware: ransomware analysis, RAT analysis, C2 communication detection</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">malware</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Sandbox evasion techniques: anti-VM, timing attacks, anti-debugging — detection methods</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">malware</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Yara rules: write 5 detection rules for malware families you've analyzed</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">Yara</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Network penetration: MitM attacks, ARP spoofing, SSL stripping concepts</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Solve 5 CTF forensics challenges — document methodology in blog writeups</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-cert">CTF</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Cloud security basics: AWS free tier, IAM misconfigurations, S3 bucket exposure</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Attempt eJPT (eLearnSecurity Junior Penetration Tester) certification — affordable cert</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-cert">CERT</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">// 日本語 — N3 CORE</div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">N3 Vocab: begin 3000-word deck — 20 words/day, daily review sessions</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-daily">DAILY</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">N3 Grammar: ~ようだ, ~らしい, ~はずだ, ~ために, ~によって, ~に対して</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Start N3 Kanji: 370 kanji total — learn 3 new kanji per day</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Take JLPT N4 in December 2027 — prepare intensively Oct-Nov 2027</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-cert">JLPT N4</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">// MEXT — APPLICATION DRAFTING</div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Draft Field of Study & Research Plan (MEXT official document) — 2 pages, specific, structured</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Secure 2 recommendation letter writers (school principal + CS teacher) — brief them on MEXT</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Prepare for MEXT interview style questions — practice in English and basic Japanese</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== PHASE 6 — FINAL ======== -->
+    <div class="phase collapsed" id="phase-6" style="--phase-color:#ef4444;">
+      <div class="phase-header" onclick="togglePhase('phase-6')">
+        <div class="phase-num">PHASE 06</div>
+        <div class="phase-title">FINAL PUSH — BOARD EXAMS + N4 CERT + MEXT APPLICATION</div>
+        <div class="phase-meta">
+          <span class="phase-date">OCT 2027 — APR 2028</span>
+          <span>6 months</span>
+        </div>
+        <div class="phase-collapse-icon">▼</div>
+      </div>
+      <div class="phase-body">
+        <div class="section-label">// CYBER — PORTFOLIO POLISH</div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Complete full "purple team" exercise: attack a lab network, then defend and write incident report</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Participate in a CTF team competition (CTFtime.org) — document results</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-cert">CTF</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Publish original malware analysis report on GitHub — analyze a real-world sample</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-tool">GitHub</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="cyber">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Finalize portfolio: 5+ writeups, 2+ tools/scripts, eJPT cert, GitHub active — ready for MEXT interview</div>
+            <div class="item-meta"><span class="tag tag-cyber">CYBER</span><span class="tag tag-cert">PORTFOLIO</span></div>
+          </div>
+        </div>
+
+        <div class="section-label">// 日本語 — N3 EXAM + CONVERSATIONAL</div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Complete N3 vocabulary (3000 words) — review all cards, eliminate weak spots</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Take N3 mock test — aim for 70%+ (JLPT N3 target for MEXT interview bonus)</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-cert">JLPT N3</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="jp">
+          <div class="item-content">
+            <div class="item-label">Conduct MEXT mock interview in Japanese — introduce yourself, explain research interests</div>
+            <div class="item-meta"><span class="tag tag-jp">日本語</span><span class="tag tag-mext">MEXT</span></div>
+          </div>
+          <div class="item-check">✓</div>
+        </div>
+
+        <div class="section-label">// MEXT — FINAL APPLICATION (Apr–Jun 2028)</div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Class 12 board exams — maintain 85%+ (critical for MEXT shortlist)</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Final Research Statement: polished, reviewed, specific to Japanese professor's lab</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Gather all documents: transcripts, certificates, passport copy, photos, birth certificate</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Submit MEXT Embassy application to Japanese Embassy in New Delhi — LAUNCH</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span><span class="tag tag-cert">🎯 GOAL</span></div>
+          </div>
+        </div>
+        <div class="item" onclick="toggleItem(this)" data-track="mext">
+          <div class="item-check">✓</div>
+          <div class="item-content">
+            <div class="item-label">Ace MEXT interview at Japanese Embassy — be ready to discuss research + Japan in Japanese</div>
+            <div class="item-meta"><span class="tag tag-mext">MEXT</span><span class="tag tag-cert">🎌 FINAL BOSS</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CYBER ONLY TAB -->
+  <div id="tab-cyber" class="tab-panel">
+    <div style="background:var(--panel); border:1px solid var(--border); padding:24px; margin-bottom:20px;">
+      <div style="font-family:'Orbitron',sans-serif; font-size:11px; color:var(--accent-purple); letter-spacing:3px; margin-bottom:12px;">CYBER TRACK SUMMARY</div>
+      <div style="font-size:13px; color:var(--text); line-height:1.8;">
+        <span style="color:var(--accent-purple);">Goal:</span> Purple Team operator (pen tester + malware analyst) with a solid portfolio for university applications.<br>
+        <span style="color:var(--accent-purple);">Stack:</span> Kali Linux (VoidMatrix) · Python · Ghidra · Metasploit · Wireshark · Burp Suite · REMnux<br>
+        <span style="color:var(--accent-purple);">Cert target:</span> eJPT (Year 2) → CompTIA Security+ or CEH (post-MEXT)<br>
+        <span style="color:var(--accent-purple);">Key platforms:</span> TryHackMe → HackTheBox → PicoCTF → CTFtime
+      </div>
+    </div>
+    <div style="color:var(--text-dim); font-size:13px; padding:20px; border:1px solid var(--border); background:var(--panel);">
+      👾 Switch to <strong style="color:var(--accent-purple);">ALL PHASES</strong> tab and filter by CYBER tag to see all tasks, or expand each phase above.
+    </div>
+  </div>
+
+  <!-- JAPANESE TAB -->
+  <div id="tab-japanese" class="tab-panel">
+    <div style="background:var(--panel); border:1px solid rgba(236,72,153,0.4); padding:24px; margin-bottom:20px;">
+      <div style="font-family:'Orbitron',sans-serif; font-size:11px; color:var(--accent-pink); letter-spacing:3px; margin-bottom:12px;">日本語 PROGRESSION MAP</div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; text-align:center; margin-top:16px;">
+        <div style="border:1px solid rgba(236,72,153,0.3); padding:16px;">
+          <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--accent-pink); margin-bottom:6px;">N5 COMPLETE</div>
+          <div style="font-family:'Noto Sans JP',sans-serif; font-size:24px; color:rgba(236,72,153,0.7);">五</div>
+          <div style="font-size:10px; color:var(--text-dim); margin-top:6px;">APR — SEP 2026<br>800 vocab · 103 kanji</div>
+        </div>
+        <div style="border:1px solid rgba(236,72,153,0.3); padding:16px;">
+          <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--accent-pink); margin-bottom:6px;">N4 TARGET</div>
+          <div style="font-family:'Noto Sans JP',sans-serif; font-size:24px; color:rgba(236,72,153,0.7);">四</div>
+          <div style="font-size:10px; color:var(--text-dim); margin-top:6px;">OCT 2026 — DEC 2027<br>1500 vocab · 284 kanji</div>
+        </div>
+        <div style="border:1px solid rgba(236,72,153,0.3); padding:16px;">
+          <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--accent-pink); margin-bottom:6px;">N3 STRETCH</div>
+          <div style="font-family:'Noto Sans JP',sans-serif; font-size:24px; color:rgba(236,72,153,0.4);">三</div>
+          <div style="font-size:10px; color:var(--text-dim); margin-top:6px;">JUN 2027 — APR 2028<br>3000 vocab · 370 kanji</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--panel); border:1px solid var(--border); padding:20px; font-size:12px; color:var(--text-dim); line-height:1.8;">
+      <span style="color:var(--accent-pink); font-family:'Noto Sans JP';">毎日のルーティン：</span> Anki (20分) → Grammar study (25分) → NHK Easy / Anime (15分)<br>
+      <span style="color:var(--accent-pink);">Key tools:</span> Anki · Jisho · BunPro · NHK Web Easy · HelloTalk (with Mimi 🌸)<br>
+      <span style="color:var(--accent-pink);">JLPT exams:</span> December sessions (register by September each year) — apply at JLPT India
+    </div>
+  </div>
+
+  <!-- MEXT TAB -->
+  <div id="tab-mext" class="tab-panel">
+    <div class="section-header" style="margin-top:0;">MEXT TIMELINE</div>
+    <div class="mext-timeline">
+      <div class="mext-item">
+        <div class="mext-item-date">APR — JUN 2026</div>
+        <div class="mext-item-title">Research Phase</div>
+        <div class="mext-item-desc">Understand MEXT Embassy Track requirements for India. Identify 3-5 target universities (e.g., Tohoku, Kyoto, TITech, Waseda) with cybersecurity programs. Start an academic journal.</div>
+      </div>
+      <div class="mext-item">
+        <div class="mext-item-date">JUL 2026 — MAR 2027</div>
+        <div class="mext-item-title">Academic Foundation + Drafting</div>
+        <div class="mext-item-desc">Maintain 85%+ in Class 11. First Research Statement draft. Cold email professors. Read their research papers and reference them in your statement.</div>
+      </div>
+      <div class="mext-item">
+        <div class="mext-item-date">APR — SEP 2027</div>
+        <div class="mext-item-title">Deep Preparation</div>
+        <div class="mext-item-desc">Refine Field of Study document. Secure recommendation letters. Prepare for MEXT interview (Japanese + English). Connect with MEXT alumni. Compile all required documents.</div>
+      </div>
+      <div class="mext-item">
+        <div class="mext-item-date">OCT 2027 — MAR 2028</div>
+        <div class="mext-item-title">Class 12 + Application Polish</div>
+        <div class="mext-item-desc">Board exam preparation (85%+ is essential). Final Research Statement polish. JLPT N4 result available. Portfolio finalized with eJPT cert + writeups.</div>
+      </div>
+      <div class="mext-item">
+        <div class="mext-item-date">APR — JUN 2028 🎯</div>
+        <div class="mext-item-title">MEXT APPLICATION WINDOW</div>
+        <div class="mext-item-desc">Embassy Track typically opens April-June. Submit application at Japanese Embassy, New Delhi. Written exam (English, Math/Science). Primary screening → Embassy interview → Final recommendation to Japan.</div>
+      </div>
+    </div>
+
+    <div style="background:rgba(6,182,212,0.05); border:1px solid rgba(6,182,212,0.3); padding:20px; margin-top:20px; font-size:12px; line-height:1.8; color:var(--text-dim);">
+      <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--accent-cyan); letter-spacing:2px; margin-bottom:10px;">⚠ CRITICAL MEXT NOTES</div>
+      MEXT Embassy Track 2028 applications typically open April 2028 — confirm exact dates at <span style="color:var(--accent-cyan);">in.emb-japan.go.jp</span><br>
+      Required: Birth certificate · School marksheets · Recommendation letters (2) · Research plan · Health certificate · Passport<br>
+      <strong style="color:var(--text);">Academic score is the #1 filter.</strong> 85%+ in Class 12 is not optional — it's your first gate.<br>
+      JLPT is not required but holding N4/N3 cert makes your interview significantly stronger.<br>
+      Your cybersecurity + Japanese language combination is a genuinely rare and compelling profile for MEXT.
+    </div>
+  </div>
+
+  <!-- RESOURCES TAB -->
+  <div id="tab-resources" class="tab-panel">
+    <div class="section-header" style="margin-top:0;">FREE RESOURCES</div>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <div class="resource-name">TRYHACKME</div>
+        <div class="resource-desc">Gamified cybersecurity learning. Pre-Security + Jr Pen Tester paths are free. Use on VoidMatrix Kali.</div>
+        <div class="resource-free">FREE TIER</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-name">HACKTHEBOX</div>
+        <div class="resource-desc">Starting Point machines are free. Create a profile early — employers check HTB rank.</div>
+        <div class="resource-free">FREE TIER</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-name">PICOCTF</div>
+        <div class="resource-desc">Best beginner CTF platform. Hosted by Carnegie Mellon. Perfect for Year 1 CTF challenges.</div>
+        <div class="resource-free">TOTALLY FREE</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-name">ANKI</div>
+        <div class="resource-desc">Spaced repetition flashcards. Download the Japanese Core 2000/6000 deck. Available on DarkPulse + PC.</div>
+        <div class="resource-free">FREE</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-name">JLPT SENSEI</div>
+        <div class="resource-desc">jlptsensei.com — free N5/N4/N3 grammar lists, practice tests, and vocab sheets.</div>
+        <div class="resource-free">FREE</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-name">NHK WEB EASY</div>
+        <div class="resource-desc">nhk.or.jp/news/easy — real news simplified for learners. Start reading at N4 level.</div>
+        <div class="resource-free">FREE</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-name">GHIDRA</div>
+        <div class="resource-desc">NSA's free reverse engineering tool. Essential for malware analysis. Runs on VoidMatrix.</div>
+        <div class="resource-free">FREE (NSA)</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-name">ANY.RUN</div>
+        <div class="resource-desc">Free online malware sandbox. Analyze real samples safely without risking your machine.</div>
+        <div class="resource-free">FREE TIER</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-name">REMNUX</div>
+        <div class="resource-desc">Linux distro for malware analysis. Run as VM on VoidMatrix alongside your Kali install.</div>
+        <div class="resource-free">FREE</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-name">BUNPRO</div>
+        <div class="resource-desc">SRS-based Japanese grammar study. N5-N1 grammar points organized by JLPT level.</div>
+        <div class="resource-free">FREE TRIAL</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-name">CTFTIME</div>
+        <div class="resource-desc">CTF competition calendar. Join beginner-friendly competitions to build your portfolio.</div>
+        <div class="resource-free">FREE</div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-name">MITRE ATT&CK</div>
+        <div class="resource-desc">attack.mitre.org — the bible of Purple Team methodology. Study TTPs from real threat actors.</div>
+        <div class="resource-free">FREE</div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:30px;">DEVICE STRATEGY</div>
+    <div style="background:var(--panel); border:1px solid var(--border); padding:20px; font-size:12px; line-height:2; color:var(--text-dim);">
+      <span style="color:var(--accent-purple);">VoidMatrix (Kali):</span> Primary hacking machine — all CTFs, malware analysis VMs, Ghidra, Metasploit, Burp Suite<br>
+      <span style="color:var(--accent-cyan);">DarkPulse (Android):</span> Anki flashcards on-the-go, HelloTalk with Mimi, YouTube Japanese immersion<br>
+      <span style="color:var(--accent-yellow);">Tails OS (8GB pendrive):</span> Anonymous research — OSINT practice, security research<br>
+      <span style="color:var(--accent-pink);">eDEX-UI (64GB):</span> Style flex + portable terminal environment for public demos / school projects<br>
+      <span style="color:var(--accent-green);">128GB pendrive:</span> Backup important CTF notes, wordlists, Anki decks, project files
+    </div>
+  </div>
+
+</div><!-- container -->
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">PROGRESS SAVED ✓</div>
+
+<script>
+  const STORAGE_KEY = 'agihacker_roadmap_v1';
+
+  function saveProgress() {
+    const done = [...document.querySelectorAll('.item.done')].map(el => {
+      const items = [...document.querySelectorAll('.item')];
+      return items.indexOf(el);
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(done));
+  }
+
+  function loadProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const items = [...document.querySelectorAll('.item')];
+      saved.forEach(i => { if(items[i]) items[i].classList.add('done'); });
+    } catch(e) {}
+  }
+
+  function toggleItem(el) {
+    el.classList.toggle('done');
+    saveProgress();
+    updateProgress();
+    if(el.classList.contains('done')) showNotif('TASK COMPLETE ✓');
+  }
+
+  function updateProgress() {
+    const tracks = ['cyber','mext','jp'];
+    tracks.forEach(track => {
+      const total = document.querySelectorAll(`.item[data-track="${track}"]`).length;
+      const done = document.querySelectorAll(`.item.done[data-track="${track}"]`).length;
+      const pct = total > 0 ? Math.round((done/total)*100) : 0;
+      const el = document.getElementById(`prog-${track}`);
+      const cnt = document.getElementById(`cnt-${track}`);
+      if(el) el.style.width = pct + '%';
+      if(cnt) cnt.textContent = `${done}/${total} (${pct}%)`;
+    });
+  }
+
+  function showNotif(msg) {
+    const n = document.getElementById('notif');
+    n.textContent = msg;
+    n.classList.add('show');
+    setTimeout(() => n.classList.remove('show'), 2000);
+  }
+
+  function togglePhase(id) {
+    document.getElementById(id).classList.toggle('collapsed');
+  }
+
+  function expandAll() {
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('collapsed'));
+  }
+
+  function collapseAll() {
+    document.querySelectorAll('.phase').forEach(p => p.classList.add('collapsed'));
+  }
+
+  function resetAll() {
+    if(!confirm('Reset ALL progress? This cannot be undone.')) return;
+    document.querySelectorAll('.item.done').forEach(el => el.classList.remove('done'));
+    localStorage.removeItem(STORAGE_KEY);
+    updateProgress();
+    showNotif('PROGRESS RESET');
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Init
+  loadProgress();
+  setTimeout(updateProgress, 100);
+</script>
+</body>
+</html>
